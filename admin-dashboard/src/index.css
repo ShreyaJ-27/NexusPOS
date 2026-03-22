@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    background: #0a0a0f;
+    color: #e8e8f0;
+    font-family: 'DM Sans', sans-serif;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #2a2a38; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #d97706; }
+}
+
+@layer components {
+  .card {
+    background: #18181f;
+    border: 1px solid #2a2a38;
+    border-radius: 14px;
+  }
+  .card-float {
+    background: #1f1f28;
+    border: 1px solid #2a2a38;
+    border-radius: 12px;
+  }
+  .stat-glow {
+    text-shadow: 0 0 24px rgba(251,191,36,0.4);
+  }
+  .gold-border {
+    border-color: rgba(217,119,6,0.5);
+  }
+  .badge {
+    @apply text-xs font-mono px-2 py-0.5 rounded-full;
+  }
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 cursor-pointer;
+  }
+  .nav-item:hover {
+    background: rgba(217,119,6,0.08);
+    color: #fbbf24;
+  }
+  .nav-item.active {
+    background: rgba(217,119,6,0.12);
+    color: #f59e0b;
+    border: 1px solid rgba(217,119,6,0.25);
+  }
+  .btn-gold {
+    @apply bg-gold text-black font-display font-semibold text-sm px-4 py-2 rounded-lg transition-all hover:bg-gold-glow active:scale-95;
+  }
+  .btn-ghost {
+    @apply border border-line text-soft hover:border-gold/40 hover:text-text px-4 py-2 rounded-lg text-sm transition-all active:scale-95;
+  }
+  .input {
+    background: #111118;
+    border: 1px solid #2a2a38;
+    border-radius: 8px;
+    color: #e8e8f0;
+    padding: 8px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .input:focus { border-color: #d97706; }
+  .input::placeholder { color: #555570; }
+
+  .page-enter { animation: fadeUp 0.3s ease both; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .trend-up   { color: #10b981; }
+  .trend-down { color: #f43f5e; }
+}
